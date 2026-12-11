@@ -8,6 +8,9 @@
   https://toski-labs.github.io/toski-ds/
 */
 @import "@toski-labs/ds/tailwind.css";
+/* Temas de produto por elemento (data-product="pawta|koti" nos cards da Home, de Projetos e do Suporte). */
+@import "@toski-labs/ds/themes/pawta.css";
+@import "@toski-labs/ds/themes/koti.css";
 
 /*
  * Faixa de destaque (fundo tint ou escuro). No celular ocupa a largura toda;
@@ -259,67 +262,13 @@
 }
 
 /*
-  Cor de cada produto dentro do card (Home e Projetos).
-  TODO(ds): os temas do DS (themes/pawta.css e themes/koti.css) só valem em :root[data-product].
-  Enquanto o DS não tiver um tema por elemento, repetimos aqui os valores dos temas, com o nome dos
-  tokens. --toski-tint recebe o valor de --toski-hero do tema, que é a cor do canvas aprovado.
-  Button e Pill herdam: as classes bg-accent, text-on-accent e bg-tint leem estas variáveis (@theme inline).
+  Cor de cada produto dentro do card (Home, Projetos e Suporte): data-product do DS (themes/pawta.css e
+  themes/koti.css), que segue o claro/escuro da página. O fundo tint do card é o hero do tema, a cor do canvas
+  aprovado (D2 do DS 0.12.0). O !important vence o tint do tema Koti no escuro, que o DS declara com um seletor mais
+  específico (:root[data-theme="dark"] [data-product="koti"]).
 */
-[data-product='pawta'] {
-  --toski-tint: #E3E6F5;
-  --toski-hero: #E3E6F5;
-  --toski-accent: #3E4C8A;
-  --toski-accent-hover: #2C376A;
-  --toski-on-accent: #FFF8EE;
-  --toski-accent-text: #3E4C8A;
-  --toski-link: #2C376A;
-}
-[data-product='koti'] {
-  --toski-tint: #E8D2E1;
-  --toski-hero: #E8D2E1;
-  --toski-accent: #7A3F6E;
-  --toski-accent-hover: #5E2F55;
-  --toski-on-accent: #FFF8EE;
-  --toski-accent-text: #7A3F6E;
-  --toski-link: #5E2F55;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) [data-product='pawta'] {
-    --toski-tint: #2A2E45;
-    --toski-hero: #2A2E45;
-    --toski-accent: #A9B4E8;
-    --toski-accent-hover: #C9D0F2;
-    --toski-on-accent: #231B17;
-    --toski-accent-text: #A9B4E8;
-    --toski-link: #C9D0F2;
-  }
-  :root:not([data-theme='light']) [data-product='koti'] {
-    --toski-tint: #46293F;
-    --toski-hero: #46293F;
-    --toski-accent: #D9A6CC;
-    --toski-accent-hover: #E8C2DD;
-    --toski-on-accent: #231B17;
-    --toski-accent-text: #D9A6CC;
-    --toski-link: #E8C2DD;
-  }
-}
-:root[data-theme='dark'] [data-product='pawta'] {
-  --toski-tint: #2A2E45;
-  --toski-hero: #2A2E45;
-  --toski-accent: #A9B4E8;
-  --toski-accent-hover: #C9D0F2;
-  --toski-on-accent: #231B17;
-  --toski-accent-text: #A9B4E8;
-  --toski-link: #C9D0F2;
-}
-:root[data-theme='dark'] [data-product='koti'] {
-  --toski-tint: #46293F;
-  --toski-hero: #46293F;
-  --toski-accent: #D9A6CC;
-  --toski-accent-hover: #E8C2DD;
-  --toski-on-accent: #231B17;
-  --toski-accent-text: #D9A6CC;
-  --toski-link: #E8C2DD;
+[data-product] {
+  --toski-tint: var(--toski-hero) !important;
 }
 
 /*
