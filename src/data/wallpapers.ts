@@ -13,6 +13,12 @@ import halloweenIphone from '../assets/wallpapers/toski-halloween-iphone.png';
 import halloweenMac from '../assets/wallpapers/toski-halloween-mac.png';
 import lickIphone from '../assets/wallpapers/toski-lick-or-treat-iphone.png';
 import lickMac from '../assets/wallpapers/toski-lick-or-treat-mac.png';
+import natalIphone from '../assets/wallpapers/toski-natal-iphone.png';
+import natalMac from '../assets/wallpapers/toski-natal-mac.png';
+import hoHoWoofIphone from '../assets/wallpapers/toski-ho-ho-woof-iphone.png';
+import hoHoWoofMac from '../assets/wallpapers/toski-ho-ho-woof-mac.png';
+import arvoreIphone from '../assets/wallpapers/toski-arvore-iphone.png';
+import arvoreMac from '../assets/wallpapers/toski-arvore-mac.png';
 
 /**
  * Wallpapers da Toski Labs (originais em toskilabs/wallpapers; aqui ficam o mobile 1320 × 2868 e o desktop 5K, usados na prévia).
@@ -51,6 +57,30 @@ export const wallpaperRelease = {
 };
 
 export const wallpapers: Wallpaper[] = [
+  {
+    id: 'natal',
+    name: { pt: 'Natal', en: 'Christmas' },
+    description: { pt: 'A Toski de estrela na cabeça, enrolada no pisca-pisca.', en: 'Toski with a star on her head, tangled in fairy lights.' },
+    iphone: natalIphone,
+    mac: natalMac,
+    file: '08-natal',
+  },
+  {
+    id: 'ho-ho-woof',
+    name: { pt: 'Ho Ho Woof', en: 'Ho Ho Woof' },
+    description: { pt: 'Estampa vermelha com presentes, bengalinhas e “woof!”.', en: 'A red pattern with gifts, candy canes and “woof!”.' },
+    iphone: hoHoWoofIphone,
+    mac: hoHoWoofMac,
+    file: '09-ho-ho-woof',
+  },
+  {
+    id: 'arvore',
+    name: { pt: 'Árvore', en: 'Tree' },
+    description: { pt: 'A Toski levando os presentes até a árvore de Natal.', en: 'Toski carrying gifts to the Christmas tree.' },
+    iphone: arvoreIphone,
+    mac: arvoreMac,
+    file: '10-arvore',
+  },
   {
     id: 'halloween',
     name: { pt: 'Halloween', en: 'Halloween' },
